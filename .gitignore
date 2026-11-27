@@ -45,6 +45,9 @@ coverage/
 config.local.php
 backend/config/config.local.php
 
+# Runtime JSON data store (Stage 3); seeded from database/seed.json on first use
+backend/data/
+
 # Uploaded images (user-generated; keep the directory via .gitkeep)
 public/img/uploads/*
 !public/img/uploads/.gitkeep

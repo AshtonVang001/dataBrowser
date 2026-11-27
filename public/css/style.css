@@ -112,6 +112,44 @@ section h2 {
   color: #1a3a5c;
 }
 
+.image-upload {
+  margin-top: 10px;
+  font-size: 0.82rem;
+}
+
+.image-upload label {
+  display: block;
+  font-weight: bold;
+  color: #44525f;
+  margin-bottom: 4px;
+}
+
+.image-upload input[type="file"] {
+  width: 100%;
+  font-size: 0.8rem;
+}
+
+.hint {
+  color: #777;
+  margin-top: 4px;
+}
+
+.action-row {
+  margin: 4px 0 14px;
+}
+
+.action-row #delete-btn {
+  background-color: #8a2b2b;
+}
+
+.action-row #delete-btn:hover {
+  background-color: #a53636;
+}
+
+.action-row #delete-btn:disabled {
+  background-color: #9aa7b3;
+}
+
 /* === Controls === */
 .control-row {
   display: flex;

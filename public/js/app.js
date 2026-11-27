@@ -15,26 +15,41 @@ var App = {
     this.loadCollection();
   },
 
-  /** Load the original collection via an XHR GET of the JSON file (Stage 2). */
-  loadCollection: function () {
+  /**
+   * Load the collection from the PHP API via XHR GET (the API returns the same
+   * JSON the client then turns into Game instances). The earlier Stage 2
+   * direct-GET of the static data/games.json file is preserved in git history
+   * and still available as Api.getSeedJson() for demonstration.
+   */
+  loadCollection: function (afterId) {
     UI.setStatus("Loading games…", "");
-    Api.getSeedJson(
+    Api.fetchGames(
       function (rawArray) {
-        // Convert each plain JSON object into a Game instance.
-        var games = rawArray.map(function (obj) {
-          return Game.fromJson(obj);
-        });
-        Collection.setGames(games);
-        Collection.goFirst();
+        App.applyGames(rawArray);
+        if (afterId != null && Collection.selectById(afterId)) {
+          // keep the just-saved item selected
+        } else {
+          Collection.goFirst();
+        }
         UI.renderAll();
-        UI.setStatus(games.length + " games loaded successfully.", "success");
+        UI.setMode("view");
+        UI.setStatus(Collection.count() + " games loaded.", "success");
       },
       function (message) {
-        Collection.setGames([]);
+        App.applyGames([]);
         UI.renderAll();
+        UI.setMode("view");
         UI.setStatus(message, "error");
       }
     );
+  },
+
+  /** Convert plain objects from the server into Game instances. */
+  applyGames: function (rawArray) {
+    var games = rawArray.map(function (obj) {
+      return Game.fromJson(obj);
+    });
+    Collection.setGames(games);
   },
 
   bindEvents: function () {
@@ -76,6 +91,103 @@ var App = {
         ? "Order: Ascending"
         : "Order: Descending";
     });
+
+    // --- Create / edit / delete ---
+    e["insert-btn"].addEventListener("click", function () {
+      App.startInsert();
+    });
+    e["edit-btn"].addEventListener("click", function () {
+      App.startEdit();
+    });
+    e["delete-btn"].addEventListener("click", function () {
+      App.doDelete();
+    });
+    e["save-btn"].addEventListener("click", function () {
+      App.doSave();
+    });
+    e["cancel-btn"].addEventListener("click", function () {
+      App.doCancel();
+    });
+    e["image-input"].addEventListener("change", function () {
+      UI.previewSelectedImage();
+    });
+  },
+
+  // --- CRUD actions --------------------------------------------------------
+  startInsert: function () {
+    UI.clearStatus();
+    UI.setMode("insert");
+    UI.prepareInsertForm();
+  },
+
+  startEdit: function () {
+    if (Collection.isEmpty()) return;
+    UI.clearStatus();
+    UI.setMode("edit");
+    UI.renderCurrent(); // fields already show the current game; just enable
+  },
+
+  doCancel: function () {
+    UI.clearStatus();
+    UI.setMode("view");
+    UI.renderAll();
+    UI.setStatus("Changes discarded.", "");
+  },
+
+  doSave: function () {
+    var form = UI.readForm();
+
+    // Light client-side check; the server performs full validation too.
+    if (form.title === "") {
+      UI.setStatus("Title is required.", "error");
+      return;
+    }
+
+    // Build the object to save. In edit mode we carry the current id.
+    var payload = {
+      id: UI.mode === "edit" && Collection.current() ? Collection.current().id : null,
+      title: form.title,
+      genre: form.genre,
+      platform: form.platform,
+      releaseYear: form.releaseYear,
+      rating: form.rating,
+      multiplayer: form.multiplayer,
+    };
+
+    UI.setStatus("Saving…", "");
+    Api.saveGame(
+      payload,
+      UI.selectedImageFile(),
+      function (saved) {
+        // Reload from the server so the collection matches the source of truth.
+        App.loadCollection(saved.id);
+        UI.setStatus('Saved "' + saved.title + '".', "success");
+      },
+      function (message) {
+        UI.setStatus(message, "error");
+      }
+    );
+  },
+
+  doDelete: function () {
+    var game = Collection.current();
+    if (!game) return;
+
+    if (!window.confirm('Delete "' + game.title + '"? This cannot be undone.')) {
+      return;
+    }
+
+    UI.setStatus("Deleting…", "");
+    Api.deleteGame(
+      game.id,
+      function () {
+        App.loadCollection();
+        UI.setStatus('Deleted "' + game.title + '".', "success");
+      },
+      function (message) {
+        UI.setStatus(message, "error");
+      }
+    );
   },
 
   doSearch: function () {
