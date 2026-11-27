@@ -1,0 +1,260 @@
+/* === Reset & Base === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  background-color: #f4f6f8;
+  color: #222;
+  line-height: 1.4;
+}
+
+/* === Layout === */
+header {
+  background-color: #1a3a5c;
+  color: #fff;
+  padding: 20px 30px;
+}
+
+header h1 {
+  font-size: 1.7rem;
+  margin-bottom: 5px;
+}
+
+header p {
+  font-size: 0.9rem;
+  color: #adc8e8;
+}
+
+main {
+  max-width: 980px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* === Sections === */
+section {
+  background-color: #fff;
+  border: 1px solid #dce3ea;
+  border-radius: 6px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+
+section h2 {
+  font-size: 1rem;
+  font-weight: bold;
+  margin-bottom: 14px;
+  color: #1a3a5c;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* === Single-item browser === */
+.browser-layout {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.cover {
+  flex: 0 0 220px;
+}
+
+.cover img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border: 1px solid #ccd5df;
+  border-radius: 6px;
+  background-color: #eef2f6;
+  display: block;
+}
+
+.game-form {
+  flex: 1 1 320px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 0.82rem;
+  font-weight: bold;
+  color: #44525f;
+}
+
+.field-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  align-self: end;
+}
+
+.field-check label {
+  font-weight: normal;
+}
+
+.position-indicator {
+  margin: 16px 0 10px;
+  font-weight: bold;
+  color: #1a3a5c;
+}
+
+/* === Controls === */
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.nav-row {
+  margin-bottom: 14px;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  padding: 7px 10px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  background-color: #fff;
+}
+
+.field input,
+.field select {
+  width: 100%;
+}
+
+input:disabled,
+select:disabled {
+  background-color: #f0f2f4;
+  color: #333;
+  cursor: default;
+}
+
+#search-input {
+  width: 140px;
+}
+
+button {
+  padding: 7px 16px;
+  background-color: #1a3a5c;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #255080;
+}
+
+button:disabled {
+  background-color: #9aa7b3;
+  cursor: not-allowed;
+}
+
+label {
+  font-size: 0.9rem;
+  color: #444;
+}
+
+/* === Status Box === */
+.status-box {
+  margin-bottom: 20px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  min-height: 20px;
+}
+
+.status-box.success {
+  background-color: #e6f4ea;
+  color: #2e6b3e;
+  border: 1px solid #a8d5b0;
+}
+
+.status-box.error {
+  background-color: #fdecea;
+  color: #b71c1c;
+  border: 1px solid #f5b7b1;
+}
+
+/* === Table === */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+thead th {
+  background-color: #1a3a5c;
+  color: #fff;
+  padding: 10px 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f0f4f8;
+}
+
+tbody tr:hover {
+  background-color: #dce8f5;
+  cursor: pointer;
+}
+
+tbody td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+/* Row of the game currently shown in the browser */
+tbody tr.current {
+  background-color: #fff3cd;
+  font-weight: bold;
+}
+
+/* === Footer === */
+footer {
+  text-align: center;
+  padding: 18px;
+  font-size: 0.82rem;
+  color: #888;
+}
+
+/* === Responsive === */
+@media (max-width: 640px) {
+  .game-form {
+    grid-template-columns: 1fr;
+  }
+
+  .cover,
+  .cover img {
+    width: 100%;
+    flex-basis: auto;
+  }
+
+  #search-input {
+    width: 100%;
+  }
+}

@@ -1,0 +1,102 @@
+[
+    {
+        "id": 1,
+        "title": "Minecraft",
+        "genre": "Sandbox",
+        "platform": "PC",
+        "releaseYear": 2011,
+        "rating": 9.4,
+        "multiplayer": true,
+        "image": "covers/minecraft.png"
+    },
+    {
+        "id": 2,
+        "title": "Fortnite",
+        "genre": "Battle Royale",
+        "platform": "PC",
+        "releaseYear": 2017,
+        "rating": 7.8,
+        "multiplayer": true,
+        "image": "covers/fortnite.png"
+    },
+    {
+        "id": 3,
+        "title": "Roblox",
+        "genre": "Sandbox",
+        "platform": "PC",
+        "releaseYear": 2006,
+        "rating": 7.5,
+        "multiplayer": true,
+        "image": "covers/roblox.png"
+    },
+    {
+        "id": 4,
+        "title": "Terraria",
+        "genre": "Action-Adventure",
+        "platform": "PC",
+        "releaseYear": 2011,
+        "rating": 9.5,
+        "multiplayer": true,
+        "image": "covers/terraria.png"
+    },
+    {
+        "id": 5,
+        "title": "Stardew Valley",
+        "genre": "Simulation",
+        "platform": "PC",
+        "releaseYear": 2016,
+        "rating": 9.3,
+        "multiplayer": true,
+        "image": "covers/stardew.png"
+    },
+    {
+        "id": 6,
+        "title": "Among Us",
+        "genre": "Party",
+        "platform": "PC",
+        "releaseYear": 2018,
+        "rating": 7.2,
+        "multiplayer": true,
+        "image": "covers/amongus.png"
+    },
+    {
+        "id": 7,
+        "title": "The Legend of Zelda: Breath of the Wild",
+        "genre": "Action-Adventure",
+        "platform": "Nintendo Switch",
+        "releaseYear": 2017,
+        "rating": 9.7,
+        "multiplayer": false,
+        "image": "covers/zelda.png"
+    },
+    {
+        "id": 8,
+        "title": "Hollow Knight",
+        "genre": "Metroidvania",
+        "platform": "PC",
+        "releaseYear": 2017,
+        "rating": 9.1,
+        "multiplayer": false,
+        "image": "covers/hollowknight.png"
+    },
+    {
+        "id": 9,
+        "title": "Rocket League",
+        "genre": "Sports",
+        "platform": "PC",
+        "releaseYear": 2015,
+        "rating": 8.6,
+        "multiplayer": true,
+        "image": "covers/rocketleague.png"
+    },
+    {
+        "id": 10,
+        "title": "Celeste",
+        "genre": "Platformer",
+        "platform": "PC",
+        "releaseYear": 2018,
+        "rating": 9.2,
+        "multiplayer": false,
+        "image": "covers/celeste.png"
+    }
+]

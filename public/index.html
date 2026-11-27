@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Game Data Browser</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Video Game Data Browser</h1>
+      <p>
+        Browse, search, and sort a collection of video games. Data is loaded
+        from the server with XMLHttpRequest and exchanged as JSON.
+      </p>
+    </header>
+
+    <main>
+      <!-- ===== Single-item browser (Stage 1) ===== -->
+      <section id="browser-section" aria-labelledby="browser-heading">
+        <h2 id="browser-heading">Game Browser</h2>
+
+        <div class="browser-layout">
+          <!-- Cover image for the current game -->
+          <div class="cover">
+            <img id="game-image" src="" alt="Cover of the current game" />
+          </div>
+
+          <!-- Form showing the current game's fields -->
+          <form id="game-form" class="game-form" autocomplete="off">
+            <div class="field">
+              <label for="f-title">Title</label>
+              <input type="text" id="f-title" disabled />
+            </div>
+
+            <div class="field">
+              <label for="f-genre">Genre</label>
+              <select id="f-genre" disabled></select>
+            </div>
+
+            <div class="field">
+              <label for="f-platform">Platform</label>
+              <select id="f-platform" disabled></select>
+            </div>
+
+            <div class="field">
+              <label for="f-releaseYear">Release Year</label>
+              <input type="number" id="f-releaseYear" min="1970" max="2100" disabled />
+            </div>
+
+            <div class="field">
+              <label for="f-rating">Rating (0–10)</label>
+              <input type="number" id="f-rating" min="0" max="10" step="0.1" disabled />
+            </div>
+
+            <div class="field field-check">
+              <input type="checkbox" id="f-multiplayer" disabled />
+              <label for="f-multiplayer">Multiplayer</label>
+            </div>
+          </form>
+        </div>
+
+        <!-- Position indicator, e.g. "Game 5 of 10" -->
+        <p id="position-indicator" class="position-indicator"></p>
+
+        <!-- Navigation controls -->
+        <div class="control-row nav-row">
+          <button type="button" id="first-btn" title="Go to first game">&laquo; First</button>
+          <button type="button" id="prev-btn" title="Previous game">&lsaquo; Previous</button>
+          <button type="button" id="next-btn" title="Next game">Next &rsaquo;</button>
+          <button type="button" id="last-btn" title="Go to last game">Last &raquo;</button>
+        </div>
+
+        <!-- Index (position) search -->
+        <div class="control-row">
+          <label for="search-input">Go to position:</label>
+          <input type="number" id="search-input" min="1" placeholder="1 – 10" />
+          <button type="button" id="search-btn">Search</button>
+        </div>
+      </section>
+
+      <!-- ===== Sorting (Stage 2) ===== -->
+      <section id="sort-section" aria-labelledby="sort-heading">
+        <h2 id="sort-heading">Sort Collection</h2>
+        <div class="control-row">
+          <label for="sort-select">Sort by:</label>
+          <select id="sort-select"></select>
+          <button type="button" id="sort-btn">Sort</button>
+          <button type="button" id="toggle-btn">Order: Ascending</button>
+        </div>
+      </section>
+
+      <!-- Status / feedback messages -->
+      <div id="status-box" class="status-box" role="status" aria-live="polite"></div>
+
+      <!-- ===== Full collection table (Stage 2 presentation) ===== -->
+      <section id="table-section" aria-labelledby="table-heading">
+        <h2 id="table-heading">All Games</h2>
+        <div class="table-wrapper">
+          <table id="games-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Title</th>
+                <th>Genre</th>
+                <th>Platform</th>
+                <th>Year</th>
+                <th>Rating</th>
+                <th>Multiplayer</th>
+              </tr>
+            </thead>
+            <tbody id="games-tbody">
+              <!-- Rows inserted by ui.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>CSCI 130 &mdash; Video Game Data Browser</p>
+    </footer>
+
+    <!-- Scripts loaded in dependency order; app.js runs last. -->
+    <script src="js/models/Game.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/collection.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
