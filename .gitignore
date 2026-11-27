@@ -24,6 +24,9 @@ Desktop.ini
 vendor/
 node_modules/
 
+# Professor-provided example/reference code (not part of submission)
+exampleCode/
+
 # Logs
 *.log
 logs/
@@ -40,3 +43,9 @@ coverage/
 
 # Local configuration
 config.local.php
+backend/config/config.local.php
+
+# Uploaded images (user-generated; keep the directory via .gitkeep)
+public/img/uploads/*
+!public/img/uploads/.gitkeep
+
