@@ -45,6 +45,10 @@ coverage/
 config.local.php
 backend/config/config.local.php
 
+# Local DB provisioning script (contains the generated app-user password)
+*.local.sql
+database/provision.local.sql
+
 # Runtime JSON data store (Stage 3); seeded from database/seed.json on first use
 backend/data/
 
