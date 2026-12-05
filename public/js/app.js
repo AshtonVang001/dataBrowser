@@ -12,6 +12,7 @@ var App = {
     UI.cache();
     UI.populateSelects();
     this.bindEvents();
+    Queries.init();
     this.loadCollection();
   },
 

@@ -129,6 +129,30 @@
           </table>
         </div>
       </section>
+
+      <!-- ===== Database queries (Stage 5) — separate from the browser ===== -->
+      <section id="query-section" aria-labelledby="query-heading">
+        <h2 id="query-heading">Database Queries</h2>
+        <p class="hint" style="margin-bottom: 12px">
+          Run a predefined query against the MySQL database. Results appear in
+          their own table below and reflect the current data.
+        </p>
+        <div class="control-row">
+          <label for="query-select">Query:</label>
+          <select id="query-select"></select>
+          <span id="query-params" class="query-params"></span>
+          <button type="button" id="run-query-btn">Run Query</button>
+        </div>
+
+        <div id="query-status" class="status-box" role="status" aria-live="polite"></div>
+
+        <div class="table-wrapper">
+          <table id="query-table">
+            <thead id="query-thead"></thead>
+            <tbody id="query-tbody"></tbody>
+          </table>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -140,6 +164,7 @@
     <script src="js/api.js"></script>
     <script src="js/collection.js"></script>
     <script src="js/ui.js"></script>
+    <script src="js/queries.js"></script>
     <script src="js/app.js"></script>
   </body>
 </html>

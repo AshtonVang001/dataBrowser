@@ -134,6 +134,19 @@ section h2 {
   margin-top: 4px;
 }
 
+.query-params {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.query-param-input {
+  width: 110px;
+}
+
+#query-table {
+  margin-top: 4px;
+}
+
 .action-row {
   margin: 4px 0 14px;
 }

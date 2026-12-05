@@ -13,6 +13,7 @@
 var Api = {
   SEED_URL: "data/games.json",
   API_URL: "api/games.php",
+  QUERY_URL: "api/queries.php",
 
   /**
    * Issue a GET request for the original JSON collection file.
@@ -109,5 +110,15 @@ var Api = {
     fd.append("action", "delete");
     fd.append("id", id);
     this._send("POST", this.API_URL, fd, onSuccess, onError);
+  },
+
+  /** Run a predefined database query (Stage 5) with optional parameters. */
+  runQuery: function (type, params, onSuccess, onError) {
+    var qs = "type=" + encodeURIComponent(type);
+    params = params || {};
+    Object.keys(params).forEach(function (key) {
+      qs += "&" + encodeURIComponent(key) + "=" + encodeURIComponent(params[key]);
+    });
+    this._send("GET", this.QUERY_URL + "?" + qs, null, onSuccess, onError);
   },
 };
