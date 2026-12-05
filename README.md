@@ -51,11 +51,22 @@ parameters (emulated prepares off).
 
 ### 1. Provision the database (one-time, needs the MySQL root password)
 
-Credentials for a dedicated least-privilege application user are generated
-locally into two **gitignored** files and never committed:
-`backend/config/config.local.php` and `database/provision.local.sql`. Run the
-provisioning script as a privileged user — you type the root password directly
-into your own terminal:
+The app's own credentials live in two **gitignored** local files, so they are
+never committed. Create them from the committed templates and choose one
+password to use in both:
+
+```bash
+# a) App config (used by PHP at runtime)
+cp backend/config/config.local.example.php backend/config/config.local.php
+#    then edit it and replace 'your-password-here' with a strong password
+
+# b) Provisioning script (creates the DB, least-privilege user, and table)
+cp database/provision.example.sql database/provision.local.sql
+#    then edit it and set the SAME password in both 'your-password-here' spots
+```
+
+Run the provisioning script as a privileged user — you type the root password
+directly into your own terminal (it is never stored):
 
 ```bash
 mysql -u root -p < database/provision.local.sql
@@ -63,12 +74,10 @@ mysql -u root -p < database/provision.local.sql
 
 This is non-destructive (`IF NOT EXISTS` throughout): it creates the `gamesapp`
 database, the `'gamesapp'@'localhost'` user (granted only
-`SELECT, INSERT, UPDATE, DELETE`), and the `games` table.
+`SELECT, INSERT, UPDATE, DELETE` — no DDL), and the `games` table.
 
-> If `config.local.php` / `provision.local.sql` are missing (fresh clone),
-> copy `backend/config/config.local.example.php` to `config.local.php`, set a
-> password, and create a matching user + grants as root. `schema.sql` holds the
-> committed table definition.
+> The committed `database/schema.sql` holds the standalone table definition if
+> you prefer to create the schema separately.
 
 ### 2. Import the seed data
 
