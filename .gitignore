@@ -41,6 +41,11 @@ logs/
 # Test coverage
 coverage/
 
+# Playwright end-to-end test artifacts (the browsers live in node_modules/)
+test-results/
+playwright-report/
+.playwright/
+
 # Local configuration
 config.local.php
 backend/config/config.local.php
